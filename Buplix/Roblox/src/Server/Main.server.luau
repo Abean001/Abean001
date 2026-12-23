@@ -122,6 +122,8 @@ local function bindWorld()
 		"PaperStack",
 		"TimeClock",
 		"Handoff",
+		"BreadWhite",
+		"ProvoloneCase",
 	}
 	for _, name in required do
 		assert(world:FindFirstChild(name, true), "Edit-mode deli is missing " .. name)
@@ -366,14 +368,15 @@ local function onInteract(player: Player, target: Instance?)
 		return
 	end
 
-	if kind == "bread" and not held then
-		if not InventorySim.take(stock, "white", 1) then
-			tell(player, "White bread is out.")
+	if (kind == "bread" or (typeof(kind) == "string" and string.sub(kind, 1, 6) == "bread_")) and not held then
+		local breadId = if kind == "bread" then "white" else string.sub(kind, 7)
+		if not InventorySim.take(stock, breadId, 1) then
+			tell(player, "That bread is out.")
 			return
 		end
-		local item = createItem("bread", "bread_white", targetCf, { breadId = "white", size = "Whole" })
+		local item = createItem("bread", "bread_" .. breadId, targetCf, { breadId = breadId, size = "Whole" })
 		hold(player, item)
-		tell(player, "You picked up a white sub roll.")
+		tell(player, "You picked up " .. breadId .. ".")
 	elseif kind == "meatCase" and not held then
 		if not InventorySim.take(stock, "buplix_oven_roasted_turkey", 0) then
 			-- presence check only; loaf is taken when loaded
@@ -388,13 +391,15 @@ local function onInteract(player: Player, target: Instance?)
 			remainingMm = GameConfig.LoafLengthMm.Meat,
 		})
 		hold(player, item)
-	elseif kind == "cheeseCase" and not held then
-		if InventorySim.get(stock, "white_american") <= 0 then
-			tell(player, "White American is out.")
+	elseif (kind == "cheeseCase" or kind == "cheeseCaseProvolone") and not held then
+		local cheeseId = if kind == "cheeseCaseProvolone" then "provolone" else "white_american"
+		local loafAsset = if cheeseId == "provolone" then "cheese_provolone_loaf" else "cheese_white_american_loaf"
+		if InventorySim.get(stock, cheeseId) <= 0 then
+			tell(player, "That cheese is out.")
 			return
 		end
-		local item = createItem("loaf", "cheese_white_american_loaf", targetCf, {
-			productId = "white_american",
+		local item = createItem("loaf", loafAsset, targetCf, {
+			productId = cheeseId,
 			sliceKind = "Cheese",
 			remainingMm = GameConfig.LoafLengthMm.Cheese,
 		})
@@ -418,7 +423,14 @@ local function onInteract(player: Player, target: Instance?)
 				tell(player, msg)
 				return
 			end
-			local sliceAsset = if slicer.kind == "Meat" then "meat_buplix_turkey_slice" else "cheese_white_american_slice"
+			local sliceAsset = "meat_buplix_turkey_slice"
+			if slicer.loadedProductId == "crown_golden_oven_turkey" then
+				sliceAsset = "meat_crown_turkey_slice"
+			elseif slicer.loadedProductId == "provolone" then
+				sliceAsset = "cheese_provolone_slice"
+			elseif slicer.kind == "Cheese" then
+				sliceAsset = "cheese_white_american_slice"
+			end
 			createItem("slice", sliceAsset, targetCf * CFrame.new(1.2, 0.2, 0), {
 				productId = slicer.loadedProductId,
 				sliceKind = slicer.kind,

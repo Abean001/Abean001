@@ -141,40 +141,33 @@ local function take(assetName: string): Instance
 	error("Import " .. assetName .. ".fbx before running this script")
 end
 
-for _, spec in environment do
-	local inst = take(spec.asset)
-	prepareInstance(inst)
-	scaleIfNeeded(inst)
-	inst.Name = spec.name
-	inst.Parent = envFolder
-	if inst:IsA("Model") then
-		inst:PivotTo(spec.cf)
-	elseif inst:IsA("BasePart") then
-		inst.CFrame = spec.cf
-	end
-end
+local placements = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("PlacementManifest"))
 
-local function placeStation(spec)
+for _, spec in placements do
 	local inst = take(spec.asset)
 	prepareInstance(inst)
 	scaleIfNeeded(inst)
 	inst.Name = spec.name
-	inst:SetAttribute("InteractKind", spec.kind)
-	for _, descendant in inst:GetDescendants() do
-		if descendant:IsA("BasePart") then
-			descendant:SetAttribute("InteractKind", spec.kind)
+	if spec.kind then
+		inst:SetAttribute("InteractKind", spec.kind)
+		for _, descendant in inst:GetDescendants() do
+			if descendant:IsA("BasePart") then
+				descendant:SetAttribute("InteractKind", spec.kind)
+			end
 		end
 	end
-	inst.Parent = if spec.folder == "Equipment" then equipmentFolder else stationFolder
+	local folder = if spec.folder == "Environment"
+		then envFolder
+		elseif spec.folder == "Equipment" then equipmentFolder
+		else stationFolder
+	inst.Parent = folder
+	local cf = CFrame.new(spec.position[1], spec.position[2], spec.position[3])
+		* CFrame.Angles(0, math.rad(spec.yawDegrees), 0)
 	if inst:IsA("Model") then
-		inst:PivotTo(spec.cf)
+		inst:PivotTo(cf)
 	elseif inst:IsA("BasePart") then
-		inst.CFrame = spec.cf
+		inst.CFrame = cf
 	end
-end
-
-for _, spec in stations do
-	placeStation(spec)
 end
 
 -- Remaining imported meshes become clone templates for food, hands, and customers.
