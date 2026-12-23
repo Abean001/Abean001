@@ -1,0 +1,28 @@
+{
+  "sourceOfTruth": "Roblox/src/Shared/Config/RecipeDatabase.luau",
+  "note": "Prices are fictional gameplay prices.",
+  "recipes": [
+    "buplix_turkey",
+    "buplix_ham",
+    "buplix_roast_beef",
+    "buplix_italian",
+    "buplix_ultimate",
+    "crown_turkey",
+    "crown_ham",
+    "crown_roast_beef",
+    "crown_italian",
+    "crown_ultimate",
+    "chicken_tender",
+    "buffalo_chicken_tender",
+    "chicken_bacon_ranch",
+    "chicken_parmesan",
+    "meatball",
+    "philly",
+    "cuban",
+    "club",
+    "blt",
+    "veggie",
+    "custom"
+  ],
+  "playableNow": ["buplix_turkey"]
+}

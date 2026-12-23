@@ -1,0 +1,292 @@
+{
+  "generatedBy": "AssetGenerators/generate_assets.py",
+  "assets": [
+    {
+      "id": "bread_five_grain",
+      "vertices": 679,
+      "triangles": 1060,
+      "texture": "bread_five_grain_albedo",
+      "original": true
+    },
+    {
+      "id": "bread_soft_sub_roll",
+      "vertices": 684,
+      "triangles": 1060,
+      "texture": "bread_soft_sub_roll_albedo",
+      "original": true
+    },
+    {
+      "id": "bread_wheat",
+      "vertices": 678,
+      "triangles": 1060,
+      "texture": "bread_wheat_albedo",
+      "original": true
+    },
+    {
+      "id": "bread_white",
+      "vertices": 680,
+      "triangles": 1060,
+      "texture": "bread_white_albedo",
+      "original": true
+    },
+    {
+      "id": "char_customer_a",
+      "vertices": 136,
+      "triangles": 72,
+      "texture": "char_customer_a_albedo",
+      "original": true
+    },
+    {
+      "id": "char_customer_b",
+      "vertices": 136,
+      "triangles": 72,
+      "texture": "char_customer_b_albedo",
+      "original": true
+    },
+    {
+      "id": "char_hand_right",
+      "vertices": 168,
+      "triangles": 84,
+      "texture": "char_hand_right_albedo",
+      "original": true
+    },
+    {
+      "id": "cheese_provolone_loaf",
+      "vertices": 416,
+      "triangles": 620,
+      "texture": "cheese_provolone_loaf_albedo",
+      "original": true
+    },
+    {
+      "id": "cheese_provolone_slice",
+      "vertices": 118,
+      "triangles": 108,
+      "texture": "cheese_provolone_slice_albedo",
+      "original": true
+    },
+    {
+      "id": "cheese_swiss_slice",
+      "vertices": 118,
+      "triangles": 108,
+      "texture": "cheese_swiss_slice_albedo",
+      "original": true
+    },
+    {
+      "id": "cheese_white_american_loaf",
+      "vertices": 416,
+      "triangles": 620,
+      "texture": "cheese_white_american_loaf_albedo",
+      "original": true
+    },
+    {
+      "id": "cheese_white_american_slice",
+      "vertices": 24,
+      "triangles": 12,
+      "texture": "cheese_white_american_slice_albedo",
+      "original": true
+    },
+    {
+      "id": "env_floor",
+      "vertices": 24,
+      "triangles": 12,
+      "texture": "env_floor_albedo",
+      "original": true
+    },
+    {
+      "id": "env_wall",
+      "vertices": 24,
+      "triangles": 12,
+      "texture": "env_wall_albedo",
+      "original": true
+    },
+    {
+      "id": "equip_cheese_slicer",
+      "vertices": 312,
+      "triangles": 228,
+      "texture": "equip_cheese_slicer_albedo",
+      "original": true
+    },
+    {
+      "id": "equip_counter",
+      "vertices": 48,
+      "triangles": 24,
+      "texture": "equip_counter_albedo",
+      "original": true
+    },
+    {
+      "id": "equip_meat_slicer",
+      "vertices": 312,
+      "triangles": 228,
+      "texture": "equip_meat_slicer_albedo",
+      "original": true
+    },
+    {
+      "id": "equip_scale",
+      "vertices": 120,
+      "triangles": 60,
+      "texture": "equip_scale_albedo",
+      "original": true
+    },
+    {
+      "id": "meat_buplix_turkey_loaf",
+      "vertices": 412,
+      "triangles": 620,
+      "texture": "meat_buplix_turkey_loaf_albedo",
+      "original": true
+    },
+    {
+      "id": "meat_buplix_turkey_slice",
+      "vertices": 120,
+      "triangles": 108,
+      "texture": "meat_buplix_turkey_slice_albedo",
+      "original": true
+    },
+    {
+      "id": "meat_crown_turkey_loaf",
+      "vertices": 412,
+      "triangles": 620,
+      "texture": "meat_crown_turkey_loaf_albedo",
+      "original": true
+    },
+    {
+      "id": "meat_crown_turkey_slice",
+      "vertices": 118,
+      "triangles": 108,
+      "texture": "meat_crown_turkey_slice_albedo",
+      "original": true
+    },
+    {
+      "id": "pack_deli_paper",
+      "vertices": 24,
+      "triangles": 12,
+      "texture": "pack_deli_paper_albedo",
+      "original": true
+    },
+    {
+      "id": "pack_label",
+      "vertices": 24,
+      "triangles": 12,
+      "texture": "pack_label_albedo",
+      "original": true
+    },
+    {
+      "id": "pack_wrapper",
+      "vertices": 24,
+      "triangles": 12,
+      "texture": "pack_wrapper_albedo",
+      "original": true
+    },
+    {
+      "id": "prop_pan",
+      "vertices": 24,
+      "triangles": 12,
+      "texture": "prop_pan_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_bacon_0",
+      "vertices": 152,
+      "triangles": 188,
+      "texture": "veg_bacon_0_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_bacon_1",
+      "vertices": 152,
+      "triangles": 188,
+      "texture": "veg_bacon_1_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_bacon_2",
+      "vertices": 152,
+      "triangles": 188,
+      "texture": "veg_bacon_2_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_lettuce_0",
+      "vertices": 242,
+      "triangles": 316,
+      "texture": "veg_lettuce_0_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_lettuce_1",
+      "vertices": 250,
+      "triangles": 316,
+      "texture": "veg_lettuce_1_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_lettuce_2",
+      "vertices": 252,
+      "triangles": 316,
+      "texture": "veg_lettuce_2_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_mushroom_0",
+      "vertices": 212,
+      "triangles": 260,
+      "texture": "veg_mushroom_0_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_mushroom_1",
+      "vertices": 213,
+      "triangles": 260,
+      "texture": "veg_mushroom_1_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_mushroom_2",
+      "vertices": 214,
+      "triangles": 260,
+      "texture": "veg_mushroom_2_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_onion_0",
+      "vertices": 104,
+      "triangles": 156,
+      "texture": "veg_onion_0_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_onion_1",
+      "vertices": 104,
+      "triangles": 156,
+      "texture": "veg_onion_1_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_onion_2",
+      "vertices": 104,
+      "triangles": 156,
+      "texture": "veg_onion_2_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_tomato_0",
+      "vertices": 218,
+      "triangles": 360,
+      "texture": "veg_tomato_0_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_tomato_1",
+      "vertices": 218,
+      "triangles": 360,
+      "texture": "veg_tomato_1_albedo",
+      "original": true
+    },
+    {
+      "id": "veg_tomato_2",
+      "vertices": 218,
+      "triangles": 360,
+      "texture": "veg_tomato_2_albedo",
+      "original": true
+    }
+  ]
+}
