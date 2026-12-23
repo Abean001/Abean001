@@ -2714,7 +2714,6 @@ local SlicerSim = require(Shared.Simulation.SlicerSim)
 local SandwichSim = require(Shared.Simulation.SandwichSim)
 local OrderEval = require(Shared.Simulation.OrderEval)
 local InventorySim = require(Shared.Simulation.InventorySim)
-local MeshRuntime = require(Shared.Assets.MeshRuntime)
 
 local remotes = Instance.new("Folder")
 remotes.Name = "Remotes"
@@ -2733,9 +2732,10 @@ local ScaleAction = remote("ScaleAction", "RemoteEvent") :: RemoteEvent
 local State = remote("State", "RemoteEvent") :: RemoteEvent
 local Notify = remote("Notify", "RemoteEvent") :: RemoteEvent
 
-local world = Instance.new("Folder")
-world.Name = "BuplixDeli"
-world.Parent = workspace
+local world = workspace:WaitForChild("BuplixDeli", 10)
+assert(world, "Workspace.BuplixDeli is missing. Import the Blender FBX files and run Studio/PrepareDeli.luau before Play.")
+local templates = ReplicatedStorage:WaitForChild("AssetTemplates", 10)
+assert(templates, "ReplicatedStorage.AssetTemplates is missing. Run Studio/PrepareDeli.luau after importing the meshes.")
 
 local items: { [string]: any } = {}
 local players: { [number]: any } = {}
@@ -2770,57 +2770,61 @@ local function newId(prefix: string): string
 	return prefix .. tostring(nextItem)
 end
 
-local function placeMesh(assetId: string, cf: CFrame, parent: Instance?): MeshPart
-	local part = MeshRuntime.create(assetId)
-	part.CFrame = cf
-	part.Parent = parent or world
-	return part
+local function pivotOf(inst: Instance): CFrame
+	if inst:IsA("Model") then
+		return inst:GetPivot()
+	elseif inst:IsA("BasePart") then
+		return inst.CFrame
+	end
+	return CFrame.new()
 end
 
-local function makeStation(name: string, assetId: string, cf: CFrame, kind: string): MeshPart
-	local part = placeMesh(assetId, cf)
-	part.Name = name
-	part:SetAttribute("InteractKind", kind)
-	return part
+local function setPivot(inst: Instance, cf: CFrame)
+	if inst:IsA("Model") then
+		inst:PivotTo(cf)
+	elseif inst:IsA("BasePart") then
+		inst.CFrame = cf
+	end
 end
 
-local function buildWorld()
+local function cloneAsset(assetId: string): Instance
+	local template = templates:FindFirstChild(assetId)
+	assert(template, "Missing persistent mesh template " .. assetId)
+	local clone = template:Clone()
+	clone.Name = assetId
+	for _, descendant in clone:GetDescendants() do
+		if descendant:IsA("BasePart") then
+			descendant.Anchored = true
+		end
+	end
+	if clone:IsA("BasePart") then
+		clone.Anchored = true
+	end
+	return clone
+end
+
+local function bindWorld()
 	local base = workspace:FindFirstChild("Baseplate")
 	if base then
 		base:Destroy()
 	end
-
-	placeMesh("env_floor", CFrame.new(0, 0, 0))
-	placeMesh("env_wall", CFrame.new(0, 0, -28))
-	placeMesh("env_wall", CFrame.new(0, 0, 28) * CFrame.Angles(0, math.pi, 0))
-
-	makeStation("OrderCounter", "equip_counter", CFrame.new(0, 0.2, 0), "counter")
-	makeStation("MeatSlicer", "equip_meat_slicer", CFrame.new(-10, 3.4, -2), "meatSlicer")
-	makeStation("CheeseSlicer", "equip_cheese_slicer", CFrame.new(-6.5, 3.4, -2), "cheeseSlicer")
-	local scalePart = makeStation("DeliScale", "equip_scale", CFrame.new(6, 3.5, -1.5), "scale")
-	scalePart:SetAttribute("Scale", true)
-
-	makeStation("BreadRack", "prop_pan", CFrame.new(-3, 3.6, -3.2), "bread")
-	makeStation("TurkeyCase", "prop_pan", CFrame.new(-12, 3.6, 2), "meatCase")
-	makeStation("CheeseCase", "prop_pan", CFrame.new(-12, 3.6, 5), "cheeseCase")
-	makeStation("LettucePan", "prop_pan", CFrame.new(-2, 3.6, -1), "topping_shredded_lettuce")
-	makeStation("TomatoPan", "prop_pan", CFrame.new(0, 3.6, -1), "topping_tomato")
-	makeStation("OnionPan", "prop_pan", CFrame.new(2, 3.6, -1), "topping_white_onion")
-	makeStation("Board", "prop_pan", CFrame.new(0, 3.55, 1.2), "board")
-	makeStation("WrapStation", "pack_wrapper", CFrame.new(4, 3.55, 1.4), "wrap")
-	makeStation("PaperStack", "pack_deli_paper", CFrame.new(5, 3.6, 0.2), "paper")
-	makeStation("TimeClock", "prop_pan", CFrame.new(-16, 3.2, -10), "clock")
-	makeStation("Handoff", "prop_pan", CFrame.new(0, 3.55, 3.2), "handoff")
-
-	local spawn = Instance.new("SpawnLocation")
-	spawn.Name = "EmployeeSpawn"
-	spawn.Anchored = true
-	spawn.CanCollide = false
-	spawn.Transparency = 1
-	spawn.Size = Vector3.new(4, 1, 4)
-	spawn.CFrame = CFrame.new(-16, 1, -14)
-	spawn.Duration = 0
-	spawn.Parent = world
+	local required = {
+		"OrderCounter",
+		"MeatSlicer",
+		"CheeseSlicer",
+		"DeliScale",
+		"BreadRack",
+		"TurkeyCase",
+		"CheeseCase",
+		"Board",
+		"WrapStation",
+		"PaperStack",
+		"TimeClock",
+		"Handoff",
+	}
+	for _, name in required do
+		assert(world:FindFirstChild(name, true), "Edit-mode deli is missing " .. name)
+	end
 end
 
 local function snapshotFor(player: Player)
@@ -2870,15 +2874,19 @@ local function tell(player: Player, text: string)
 end
 
 local function spawnVisual(item: any)
-	local asset = item.asset
-	if not MeshRuntime.has(asset) then
-		return
+	local visual = cloneAsset(item.asset)
+	visual.Name = item.id
+	setPivot(visual, item.cf)
+	visual:SetAttribute("ItemId", item.id)
+	visual:SetAttribute("InteractKind", "item")
+	for _, descendant in visual:GetDescendants() do
+		if descendant:IsA("BasePart") then
+			descendant:SetAttribute("ItemId", item.id)
+			descendant:SetAttribute("InteractKind", "item")
+		end
 	end
-	local part = placeMesh(asset, item.cf)
-	part.Name = item.id
-	part:SetAttribute("ItemId", item.id)
-	part:SetAttribute("InteractKind", "item")
-	item.part = part
+	visual.Parent = world
+	item.part = visual
 end
 
 local function createItem(kind: string, asset: string, cf: CFrame, extra: any?): any
@@ -2924,7 +2932,7 @@ local function dropHeld(player: Player, cf: CFrame)
 	if item then
 		item.cf = cf
 		if item.part then
-			item.part.CFrame = cf
+			setPivot(item.part, cf)
 			item.part.Parent = world
 		end
 	end
@@ -2988,9 +2996,16 @@ local function spawnCustomer()
 	root.CanCollide = false
 	root.CFrame = CFrame.new(0, 3, 10)
 	root.Parent = model
-	local visual = placeMesh(asset, CFrame.new(0, 0, 10), model)
-	visual.CanCollide = false
+	local visual = cloneAsset(asset)
+	setPivot(visual, CFrame.new(0, 0, 10))
+	visual.Parent = model
 	visual:SetAttribute("InteractKind", "customer")
+	for _, descendant in visual:GetDescendants() do
+		if descendant:IsA("BasePart") then
+			descendant.CanCollide = false
+			descendant:SetAttribute("InteractKind", "customer")
+		end
+	end
 	model.PrimaryPart = root
 	customer = {
 		name = if asset == "char_customer_a" then "Regular" else "Guest",
@@ -3015,13 +3030,20 @@ end
 
 local function onInteract(player: Player, target: Instance?)
 	local session = players[player.UserId]
-	if not session or typeof(target) ~= "Instance" or not target:IsA("BasePart") then
+	if not session or typeof(target) ~= "Instance" then
 		return
 	end
-	if not target:IsDescendantOf(world) or not near(player, target) then
+	local hit: BasePart? = nil
+	if target:IsA("BasePart") then
+		hit = target
+	elseif target:IsA("Model") then
+		hit = target.PrimaryPart or target:FindFirstChildWhichIsA("BasePart", true)
+	end
+	if not hit or not hit:IsDescendantOf(world) or not near(player, hit) then
 		return
 	end
-	local kind = target:GetAttribute("InteractKind")
+	local kind = target:GetAttribute("InteractKind") or hit:GetAttribute("InteractKind")
+	local targetCf = pivotOf(target)
 	local held = heldItem(player)
 
 	if kind == "clock" then
@@ -3048,7 +3070,7 @@ local function onInteract(player: Player, target: Instance?)
 			tell(player, "White bread is out.")
 			return
 		end
-		local item = createItem("bread", "bread_white", target.CFrame, { breadId = "white", size = "Whole" })
+		local item = createItem("bread", "bread_white", targetCf, { breadId = "white", size = "Whole" })
 		hold(player, item)
 		tell(player, "You picked up a white sub roll.")
 	elseif kind == "meatCase" and not held then
@@ -3059,7 +3081,7 @@ local function onInteract(player: Player, target: Instance?)
 			tell(player, "Oven-roasted turkey is out.")
 			return
 		end
-		local item = createItem("loaf", "meat_buplix_turkey_loaf", target.CFrame, {
+		local item = createItem("loaf", "meat_buplix_turkey_loaf", targetCf, {
 			productId = "buplix_oven_roasted_turkey",
 			sliceKind = "Meat",
 			remainingMm = GameConfig.LoafLengthMm.Meat,
@@ -3070,7 +3092,7 @@ local function onInteract(player: Player, target: Instance?)
 			tell(player, "White American is out.")
 			return
 		end
-		local item = createItem("loaf", "cheese_white_american_loaf", target.CFrame, {
+		local item = createItem("loaf", "cheese_white_american_loaf", targetCf, {
 			productId = "white_american",
 			sliceKind = "Cheese",
 			remainingMm = GameConfig.LoafLengthMm.Cheese,
@@ -3096,7 +3118,7 @@ local function onInteract(player: Player, target: Instance?)
 				return
 			end
 			local sliceAsset = if slicer.kind == "Meat" then "meat_buplix_turkey_slice" else "cheese_white_american_slice"
-			createItem("slice", sliceAsset, target.CFrame * CFrame.new(1.2, 0.2, 0), {
+			createItem("slice", sliceAsset, targetCf * CFrame.new(1.2, 0.2, 0), {
 				productId = slicer.loadedProductId,
 				sliceKind = slicer.kind,
 				grams = grams,
@@ -3110,7 +3132,7 @@ local function onInteract(player: Player, target: Instance?)
 			tell(player, "Deli paper is out.")
 			return
 		end
-		hold(player, createItem("paper", "pack_deli_paper", target.CFrame, { grams = GameConfig.PaperGrams }))
+		hold(player, createItem("paper", "pack_deli_paper", targetCf, { grams = GameConfig.PaperGrams }))
 	elseif kind == "scale" then
 		if held and held.kind == "paper" then
 			scaleContents.paper = true
@@ -3145,12 +3167,12 @@ local function onInteract(player: Player, target: Instance?)
 			held.kind = "sandwich"
 			held.extra.sandwich = sandwich
 			held.asset = held.asset
-			dropHeld(player, target.CFrame * CFrame.new(0, 0.2, 0))
+			dropHeld(player, targetCf * CFrame.new(0, 0.2, 0))
 			tell(player, "Bread is open on the board.")
 		elseif held and (held.kind == "slice" or held.kind == "topping") then
 			local boardItem = nil
 			for _, item in items do
-				if item.kind == "sandwich" and item.part and (item.part.Position - target.Position).Magnitude < 4 then
+				if item.kind == "sandwich" and item.part and (pivotOf(item.part).Position - target.Position).Magnitude < 4 then
 					boardItem = item
 				end
 			end
@@ -3172,7 +3194,7 @@ local function onInteract(player: Player, target: Instance?)
 			tell(player, "Added to the sandwich.")
 		elseif not held then
 			for _, item in items do
-				if item.kind == "sandwich" and item.part and (item.part.Position - target.Position).Magnitude < 4 then
+				if item.kind == "sandwich" and item.part and (pivotOf(item.part).Position - target.Position).Magnitude < 4 then
 					SandwichSim.close(item.extra.sandwich)
 					SandwichSim.cutSandwich(item.extra.sandwich, "Half")
 					hold(player, item)
@@ -3188,7 +3210,7 @@ local function onInteract(player: Player, target: Instance?)
 			return
 		end
 		local asset = if toppingId == "tomato" then "veg_tomato_0" elseif toppingId == "white_onion" then "veg_onion_0" else "veg_lettuce_0"
-		hold(player, createItem("topping", asset, target.CFrame, { toppingId = toppingId }))
+		hold(player, createItem("topping", asset, targetCf, { toppingId = toppingId }))
 	elseif kind == "wrap" then
 		if held and held.kind == "sandwich" then
 			if not held.extra.sandwich.closed then
@@ -3322,7 +3344,7 @@ Interact.OnServerEvent:Connect(onInteract)
 Ask.OnServerEvent:Connect(onAsk)
 ScaleAction.OnServerEvent:Connect(onScale)
 
-buildWorld()
+bindWorld()
 print("Buplix deli server ready")
 
 -- Keep a light heartbeat so late clients receive state.
@@ -3367,7 +3389,6 @@ local player = Players.LocalPlayer
 player.CameraMode = Enum.CameraMode.LockFirstPerson
 local camera = Workspace.CurrentCamera
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local MeshRuntime = require(Shared:WaitForChild("Assets"):WaitForChild("MeshRuntime"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local Interact = remotes:WaitForChild("Interact") :: RemoteEvent
 local Ask = remotes:WaitForChild("Ask") :: RemoteEvent
@@ -3553,10 +3574,22 @@ end
 
 RunService.RenderStepped:Connect(function()
 	looking = rayTarget()
-	if looking and looking:GetAttribute("InteractKind") then
+	local interactTarget = looking
+	local kindAttr = if looking then looking:GetAttribute("InteractKind") else nil
+	if looking and kindAttr == nil then
+		local ancestor = looking.Parent
+		while ancestor and ancestor ~= Workspace do
+			if ancestor:GetAttribute("InteractKind") then
+				kindAttr = ancestor:GetAttribute("InteractKind")
+				break
+			end
+			ancestor = ancestor.Parent
+		end
+	end
+	if looking and kindAttr then
 		highlight.Adornee = looking
 		highlight.Enabled = true
-		local kind = tostring(looking:GetAttribute("InteractKind"))
+		local kind = tostring(kindAttr)
 		hint.Text = "E  " .. kind
 		scalePanel.Visible = kind == "scale"
 	else
@@ -3578,29 +3611,54 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			then Enum.MouseBehavior.Default
 			else Enum.MouseBehavior.LockCenter
 	elseif input.KeyCode == Enum.KeyCode.E and looking then
-		Interact:FireServer(looking)
+		local target: Instance = looking
+		if looking:GetAttribute("InteractKind") == nil then
+			local ancestor = looking.Parent
+			while ancestor and ancestor ~= Workspace do
+				if ancestor:GetAttribute("InteractKind") then
+					target = ancestor
+					break
+				end
+				ancestor = ancestor.Parent
+			end
+		end
+		Interact:FireServer(target)
 	end
 end)
 
-local hands: MeshPart? = nil
+local hands: Instance? = nil
 local function attachHands()
 	if hands then
 		hands:Destroy()
 	end
-	local ok, part = pcall(function()
-		return MeshRuntime.create("char_hand_right")
-	end)
-	if ok and part then
-		part.Anchored = true
-		part.CanCollide = false
-		part.Parent = camera
-		hands = part
+	local templates = ReplicatedStorage:FindFirstChild("AssetTemplates")
+	local template = templates and templates:FindFirstChild("char_hand_right")
+	if not template then
+		return
 	end
+	local clone = template:Clone()
+	clone.Parent = camera
+	for _, descendant in clone:GetDescendants() do
+		if descendant:IsA("BasePart") then
+			descendant.Anchored = true
+			descendant.CanCollide = false
+		end
+	end
+	if clone:IsA("BasePart") then
+		clone.Anchored = true
+		clone.CanCollide = false
+	end
+	hands = clone
 end
 
 RunService.RenderStepped:Connect(function()
 	if hands and camera then
-		hands.CFrame = camera.CFrame * CFrame.new(0.45, -0.4, -0.8) * CFrame.Angles(math.rad(-10), math.rad(15), 0)
+		local cf = camera.CFrame * CFrame.new(0.45, -0.4, -0.8) * CFrame.Angles(math.rad(-10), math.rad(15), 0)
+		if hands:IsA("Model") then
+			hands:PivotTo(cf)
+		elseif hands:IsA("BasePart") then
+			hands.CFrame = cf
+		end
 	end
 end)
 

@@ -11,7 +11,6 @@ local player = Players.LocalPlayer
 player.CameraMode = Enum.CameraMode.LockFirstPerson
 local camera = Workspace.CurrentCamera
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local MeshRuntime = require(Shared:WaitForChild("Assets"):WaitForChild("MeshRuntime"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local Interact = remotes:WaitForChild("Interact") :: RemoteEvent
 local Ask = remotes:WaitForChild("Ask") :: RemoteEvent
@@ -197,10 +196,22 @@ end
 
 RunService.RenderStepped:Connect(function()
 	looking = rayTarget()
-	if looking and looking:GetAttribute("InteractKind") then
+	local interactTarget = looking
+	local kindAttr = if looking then looking:GetAttribute("InteractKind") else nil
+	if looking and kindAttr == nil then
+		local ancestor = looking.Parent
+		while ancestor and ancestor ~= Workspace do
+			if ancestor:GetAttribute("InteractKind") then
+				kindAttr = ancestor:GetAttribute("InteractKind")
+				break
+			end
+			ancestor = ancestor.Parent
+		end
+	end
+	if looking and kindAttr then
 		highlight.Adornee = looking
 		highlight.Enabled = true
-		local kind = tostring(looking:GetAttribute("InteractKind"))
+		local kind = tostring(kindAttr)
 		hint.Text = "E  " .. kind
 		scalePanel.Visible = kind == "scale"
 	else
@@ -222,29 +233,54 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			then Enum.MouseBehavior.Default
 			else Enum.MouseBehavior.LockCenter
 	elseif input.KeyCode == Enum.KeyCode.E and looking then
-		Interact:FireServer(looking)
+		local target: Instance = looking
+		if looking:GetAttribute("InteractKind") == nil then
+			local ancestor = looking.Parent
+			while ancestor and ancestor ~= Workspace do
+				if ancestor:GetAttribute("InteractKind") then
+					target = ancestor
+					break
+				end
+				ancestor = ancestor.Parent
+			end
+		end
+		Interact:FireServer(target)
 	end
 end)
 
-local hands: MeshPart? = nil
+local hands: Instance? = nil
 local function attachHands()
 	if hands then
 		hands:Destroy()
 	end
-	local ok, part = pcall(function()
-		return MeshRuntime.create("char_hand_right")
-	end)
-	if ok and part then
-		part.Anchored = true
-		part.CanCollide = false
-		part.Parent = camera
-		hands = part
+	local templates = ReplicatedStorage:FindFirstChild("AssetTemplates")
+	local template = templates and templates:FindFirstChild("char_hand_right")
+	if not template then
+		return
 	end
+	local clone = template:Clone()
+	clone.Parent = camera
+	for _, descendant in clone:GetDescendants() do
+		if descendant:IsA("BasePart") then
+			descendant.Anchored = true
+			descendant.CanCollide = false
+		end
+	end
+	if clone:IsA("BasePart") then
+		clone.Anchored = true
+		clone.CanCollide = false
+	end
+	hands = clone
 end
 
 RunService.RenderStepped:Connect(function()
 	if hands and camera then
-		hands.CFrame = camera.CFrame * CFrame.new(0.45, -0.4, -0.8) * CFrame.Angles(math.rad(-10), math.rad(15), 0)
+		local cf = camera.CFrame * CFrame.new(0.45, -0.4, -0.8) * CFrame.Angles(math.rad(-10), math.rad(15), 0)
+		if hands:IsA("Model") then
+			hands:PivotTo(cf)
+		elseif hands:IsA("BasePart") then
+			hands.CFrame = cf
+		end
 	end
 end)
 
