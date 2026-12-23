@@ -1,0 +1,204 @@
+{
+  "scene": "Blender/Environment/deli_review_scene.blend",
+  "units": "meters",
+  "placements": [
+    {
+      "asset": "env_floor",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "env_wall",
+      "location": [
+        0,
+        -7.5,
+        0
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "env_wall",
+      "location": [
+        0,
+        7.5,
+        0
+      ],
+      "rotationZ": 3.141592653589793,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "equip_counter",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "equip_sneeze_guard",
+      "location": [
+        0,
+        0.42,
+        0.95
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "equip_meat_slicer",
+      "location": [
+        -2.8,
+        -0.4,
+        0.95
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "equip_cheese_slicer",
+      "location": [
+        -1.9,
+        -0.4,
+        0.95
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "equip_scale",
+      "location": [
+        1.15,
+        -0.35,
+        0.95
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "equip_toaster",
+      "location": [
+        1.55,
+        -0.15,
+        0.95
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "equip_display_case",
+      "location": [
+        -3.4,
+        1.6,
+        0
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "equip_bread_rack",
+      "location": [
+        -1.2,
+        -1.6,
+        0
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "bread_white",
+      "location": [
+        -1.4,
+        -1.6,
+        1.12
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 1.5707963267948966
+    },
+    {
+      "asset": "bread_wheat",
+      "location": [
+        -1.0,
+        -1.6,
+        1.12
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 1.5707963267948966
+    },
+    {
+      "asset": "meat_buplix_turkey_loaf",
+      "location": [
+        -3.4,
+        1.5,
+        1.15
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "cheese_white_american_loaf",
+      "location": [
+        -3.1,
+        1.5,
+        1.15
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "veg_lettuce_0",
+      "location": [
+        -0.5,
+        0.1,
+        0.96
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "veg_tomato_0",
+      "location": [
+        0.0,
+        0.1,
+        0.96
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "veg_onion_0",
+      "location": [
+        0.45,
+        0.1,
+        0.96
+      ],
+      "rotationZ": 0.0,
+      "rotationX": 0.0
+    },
+    {
+      "asset": "char_customer_a",
+      "location": [
+        0.4,
+        2.4,
+        0
+      ],
+      "rotationZ": 3.141592653589793,
+      "rotationX": 0.0
+    }
+  ],
+  "renders": [
+    "Renders/Deli/deli_customer.png",
+    "Renders/Deli/deli_employee.png",
+    "Renders/Deli/deli_overhead.png",
+    "Renders/Deli/deli_slicers.png",
+    "Renders/Deli/deli_scale.png",
+    "Renders/Deli/deli_counter_detail.png"
+  ]
+}

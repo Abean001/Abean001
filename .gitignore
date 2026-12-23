@@ -1,0 +1,11 @@
+# Build outputs and local tool state
+Buplix/Roblox/Places/*.rbxm
+Buplix/Exports/tmp/
+Buplix/Backups/
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
