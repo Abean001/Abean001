@@ -42,12 +42,12 @@ def main():
         scene.camera = cam
     cam.data.lens = 28
     views = {
-        "deli_customer": ((0.0, 5.8, 1.65), (0.0, 0.4, 1.15)),
-        "deli_employee": ((0.0, -4.4, 1.75), (0.0, -0.2, 1.05)),
-        "deli_overhead": ((0.0, -0.2, 9.2), (0.0, 0.0, 0.4)),
-        "deli_slicers": ((-4.6, -2.6, 2.05), (-2.3, -0.4, 1.25)),
-        "deli_scale": ((3.4, -2.3, 1.85), (1.7, -0.3, 1.2)),
-        "deli_counter_detail": ((2.4, -2.1, 1.7), (0.2, 0.0, 1.05)),
+        "deli_customer": ((0.0, 5.6, 1.7), (0.0, 0.3, 1.15)),
+        "deli_employee": ((0.1, -3.8, 1.85), (0.0, -0.15, 1.15)),
+        "deli_overhead": ((0.0, -0.1, 8.4), (0.0, 0.0, 0.6)),
+        "deli_slicers": ((-3.6, -2.4, 2.15), (-2.3, -0.35, 1.25)),
+        "deli_scale": ((2.8, -2.1, 1.95), (1.7, -0.3, 1.2)),
+        "deli_counter_detail": ((1.4, -2.0, 1.85), (0.1, 0.05, 1.15)),
     }
     for name, (loc, target) in views.items():
         cam.location = loc

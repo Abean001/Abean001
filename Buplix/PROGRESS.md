@@ -4,17 +4,18 @@ Updated: 2026-12-22 evening, America/New_York.
 
 ## Current task
 
-Establish the Buplix project, generate the first original assets, and implement one turkey-order loop.
+Continue the Buplix deli on this Mac, keep the existing project files, and prepare the place for a signed-in Studio playtest.
 
 ## Completed
 
-- Inspected the Windows environment. Blender was missing and was installed as a verified portable 5.3.1 build. Rojo, Lune, and Roblox Studio were installed.
-- Created the `Buplix` project layout.
-- Wrote shared databases for breads, meats, cheeses, toppings, condiments, and signature recipes.
-- Implemented slicer, scale, sandwich, inventory, dialogue, and order-evaluation logic.
-- Generated 41 original meshes from Blender Python, with textures, blend sources, FBX exports, and Luau mesh modules.
-- Built `Roblox/Places/Buplix.rbxlx` with Rojo.
-- Ran headless logic tests: 34 passed, 0 failed.
+- Inspected this Mac: macOS 26.6.2, arm64, Apple M5 Pro (Virtual), 10 GB RAM, Apple paravirtual GPU, graphical desktop available.
+- Installed Roblox Studio from the official Roblox download host, plus Blender 5.3.1, Rojo 7.8.1, and Lune 0.11.2.
+- Launched Studio. It opened to the official Sign in screen.
+- Rebuilt the deli review scene so each equipment blend stores one mesh.
+- Re-rendered the deli review views and moved the scale and toaster onto the counter.
+- Added Luau mesh modules for the bread rack, display case, sneeze guard, and toaster.
+- Ran headless logic tests: 35 passed, 0 failed.
+- Rebuilt `Roblox/Places/Buplix.rbxlx` with Rojo.
 
 ## Integration status
 
@@ -23,6 +24,7 @@ The Rojo place builds. Studio playtesting is blocked because Roblox Studio requi
 ## Testing status
 
 - Shared Luau logic: PASS
+- Blender review scene rebuild: PASS
 - Studio playtest: BLOCKED
 - Two-player sync: NOT RUN
 

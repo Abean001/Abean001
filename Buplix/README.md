@@ -17,7 +17,7 @@ This repository contains the editable Rojo project, Luau gameplay code, original
 
 The full directive covers a complete deli department, the full product catalog, physical condiment bottles, hot sandwiches, online orders, shifts, sanitation, progression, and polished character animation. Those systems are specified in the project backlog and are not complete.
 
-Roblox Studio on this development machine stopped at the sign-in screen, so the place has not been playtested in Studio yet.
+Roblox Studio on this Mac stopped at the sign-in screen, so the place has not been playtested in Studio yet.
 
 ## Open the project
 

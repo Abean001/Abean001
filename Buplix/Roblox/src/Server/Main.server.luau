@@ -618,7 +618,7 @@ local function onScale(player: Player, action: any, payload: any)
 		})
 		tell(player, msg)
 		if ok and label then
-			local item = createItem("label", "pack_label", CFrame.new(6.8, 3.8, -1.2), { label = label })
+			local item = createItem("label", "pack_label", CFrame.new(4.9, 3.8, -1.2), { label = label })
 			hold(player, item)
 			ScaleSim.takeLabel(scale)
 		end

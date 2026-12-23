@@ -2,14 +2,20 @@
 
 Date: 2026-12-22.
 
+Machine: macOS 26.6.2, Apple silicon (arm64), Apple M5 Pro (Virtual), 10 GB RAM.
+
 Headless command:
 
-```bat
+```bash
 cd Buplix/Roblox
 lune run Tests/run.luau
 ```
 
 Result: 35 passed, 0 failed.
+
+Rojo build of `Places/Buplix.rbxlx` succeeded after the deli scene rebuild.
+
+Blender 5.3.1 rebuilt `Blender/Environment/deli_review_scene.blend` and wrote new review renders in `Renders/Deli/`.
 
 | Scenario | Result | Notes |
 | --- | --- | --- |
@@ -50,5 +56,6 @@ Result: 35 passed, 0 failed.
 | Extended gameplay does not leak objects | NOT RUN | |
 | Mobile interactions remain usable | NOT RUN | |
 | No unapproved external assets exist | PASS | Asset generator uses only original constructed meshes and procedural textures. No Toolbox or downloaded models were added. |
+| Deli review scene object isolation | PASS | Each equipment `.blend` now contains one mesh. The rebuilt review scene no longer stacks eight copies of every counter asset. |
 
-Studio scenarios stay NOT RUN or BLOCKED until the place can be opened.
+Studio scenarios stay NOT RUN or BLOCKED until the place can be opened after sign-in. Gameplay was not tested in Studio on this machine.

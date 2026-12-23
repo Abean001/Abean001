@@ -100,6 +100,13 @@
       "original": true
     },
     {
+      "id": "equip_bread_rack",
+      "vertices": 96,
+      "triangles": 48,
+      "texture": "equip_bread_rack_albedo",
+      "original": true
+    },
+    {
       "id": "equip_cheese_slicer",
       "vertices": 312,
       "triangles": 228,
@@ -114,6 +121,13 @@
       "original": true
     },
     {
+      "id": "equip_display_case",
+      "vertices": 192,
+      "triangles": 216,
+      "texture": "equip_display_case_albedo",
+      "original": true
+    },
+    {
       "id": "equip_meat_slicer",
       "vertices": 312,
       "triangles": 228,
@@ -125,6 +139,20 @@
       "vertices": 120,
       "triangles": 60,
       "texture": "equip_scale_albedo",
+      "original": true
+    },
+    {
+      "id": "equip_sneeze_guard",
+      "vertices": 24,
+      "triangles": 12,
+      "texture": "equip_sneeze_guard_albedo",
+      "original": true
+    },
+    {
+      "id": "equip_toaster",
+      "vertices": 192,
+      "triangles": 216,
+      "texture": "equip_toaster_albedo",
       "original": true
     },
     {

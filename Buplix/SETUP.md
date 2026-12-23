@@ -9,13 +9,14 @@
 
 ## Rebuild assets
 
-From the `Buplix` directory:
+From the `Buplix` directory on macOS:
 
-```bat
-"C:\Users\Docker\tools\blender-5.3.1-windows-x64\blender.exe" --background --python AssetGenerators\generate_assets.py -- --root .
+```bash
+blender --background --python AssetGenerators/generate_assets.py -- --root .
+blender --background --python AssetGenerators/build_deli_scene.py -- --root .
 ```
 
-Add `--preview` to also write Cycles preview renders into `Renders/`.
+On Windows the same scripts run with the local Blender executable. Add `--preview` to `generate_assets.py` to also write Cycles preview renders into `Renders/`.
 
 The generator writes:
 
@@ -27,7 +28,7 @@ The generator writes:
 
 ## Build the place
 
-```bat
+```bash
 cd Roblox
 rojo build default.project.json -o Places/Buplix.rbxlx
 ```
@@ -40,7 +41,7 @@ Set the place's maximum player count to 2.
 
 ## Run logic tests
 
-```bat
+```bash
 cd Roblox
 lune run Tests/run.luau
 ```
@@ -54,4 +55,4 @@ lune run Tests/run.luau
 
 ## Import note
 
-The FBX files are the Studio import path for a published experience. The current place builds visuals at runtime from the generated mesh modules, so a local playtest does not require uploading those meshes first. Runtime EditableMesh content is not a substitute for a later Studio import if the experience is published.
+The current playable place expects the FBX files in `Exports/Fbx` to be imported in signed-in Studio, then `Studio/PrepareDeli.luau` to place them. Follow `Studio/LOCAL_IMPORT.md`. Runtime EditableMesh modules remain in the repository as source data. They are not a substitute for that Studio import. Do not publish unless that is explicitly requested.
